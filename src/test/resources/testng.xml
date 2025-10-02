@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation Framework Test Suite" verbose="1" parallel="methods" thread-count="3">
+    
+    <!-- Web Tests -->
+    <test name="Web Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="web"/>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.company.tests.web.LoginWebTest"/>
+        </classes>
+    </test>
+    
+    <!-- API Tests -->
+    <test name="API Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="api"/>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.company.tests.api.UserApiTest"/>
+        </classes>
+    </test>
+    
+    <!-- Mobile Tests -->
+    <test name="Mobile Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="mobile"/>
+                <include name="smoke"/>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.company.tests.mobile.LoginMobileTest"/>
+        </classes>
+    </test>
+    
+    <!-- Smoke Tests -->
+    <test name="Smoke Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.company.tests.web.LoginWebTest"/>
+            <class name="com.company.tests.api.UserApiTest"/>
+        </classes>
+    </test>
+    
+    <!-- Regression Tests -->
+    <test name="Regression Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.company.tests.web.LoginWebTest"/>
+            <class name="com.company.tests.api.UserApiTest"/>
+            <class name="com.company.tests.mobile.LoginMobileTest"/>
+        </classes>
+    </test>
+    
+    <!-- Listeners -->
+    <listeners>
+        <listener class-name="com.company.framework.listeners.AllureTestNGListener"/>
+        <listener class-name="com.company.framework.listeners.ExtentTestNGListener"/>
+    </listeners>
+    
+</suite>

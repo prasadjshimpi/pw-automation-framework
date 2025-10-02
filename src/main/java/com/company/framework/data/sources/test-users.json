@@ -1,0 +1,45 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "testuser1",
+      "password": "testpass1",
+      "email": "testuser1@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "role": "user"
+    },
+    {
+      "id": 2,
+      "username": "testuser2",
+      "password": "testpass2",
+      "email": "testuser2@example.com",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "role": "admin"
+    },
+    {
+      "id": 3,
+      "username": "invaliduser",
+      "password": "invalidpass",
+      "email": "invalid@example.com",
+      "firstName": "Invalid",
+      "lastName": "User",
+      "role": "user"
+    }
+  ],
+  "testData": {
+    "validCredentials": {
+      "username": "testuser1",
+      "password": "testpass1"
+    },
+    "invalidCredentials": {
+      "username": "invaliduser",
+      "password": "invalidpass"
+    },
+    "emptyCredentials": {
+      "username": "",
+      "password": ""
+    }
+  }
+}
